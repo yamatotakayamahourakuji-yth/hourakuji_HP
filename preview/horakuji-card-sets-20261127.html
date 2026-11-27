@@ -1,0 +1,42 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>法楽寺 おみくじ24種類・5デザイン｜確認用</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbf6ed;color:#493c2a;font:16px system-ui,sans-serif}html,body{height:100%;overflow:hidden}main{width:100%;margin:auto}.viewport{height:calc(100vh - 58px)}.viewport{overflow:hidden;touch-action:pan-y}.track{display:flex;gap:12px;transition:transform 1.4s ease-in-out}.slide{flex:0 0 calc((100% - 24px)/3);min-width:0;margin:0;border-radius:12px;overflow:hidden;background:#fbf6ed}.slide img{display:block;width:100%;height:calc(100vh - 58px);object-fit:contain}.controls{display:flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:8px}button{border:1px solid #ad9776;border-radius:24px;background:#fffaf1;color:#493c2a;min-width:38px;min-height:38px;font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #805b18;outline-offset:2px}.dot{min-width:12px;min-height:12px;width:12px;height:12px;padding:0;background:#d9cdb8}.dot[aria-current=true]{background:#805b18}#label{min-width:9em;text-align:center;font-size:14px}#pause{font-size:13px;padding:0 12px}@media(max-width:500px){.controls{gap:8px}#label{min-width:0;flex:1}#pause{padding:0 8px}}@media(prefers-reduced-motion:reduce){.track{transition:none}}</style>
+<main aria-label="おみくじカードデザイン確認用" aria-roledescription="カルーセル"><div class="viewport"><div class="track"></div></div><div class="controls"><button id="prev" aria-label="前のカード">‹</button><span id="label">デザイン4（1 / 5）</span><button id="next" aria-label="次のカード">›</button><button id="pause">一時停止</button></div></main>
+<script>
+const items=[{"src":"assets/omikuji-sets-20261127/design_04_contact_sheet_24.jpg","alt":"デザイン4｜全24種類の一覧","design":4},{"src":"assets/omikuji-sets-20261127/design_08_contact_sheet_24.jpg","alt":"デザイン8｜全24種類の一覧","design":8},{"src":"assets/omikuji-sets-20261127/design_12_contact_sheet_24.jpg","alt":"デザイン12｜全24種類の一覧","design":12},{"src":"assets/omikuji-sets-20261127/design_23_contact_sheet_24.jpg","alt":"デザイン23｜全24種類の一覧","design":23},{"src":"assets/omikuji-sets-20261127/design_24_contact_sheet_24.jpg","alt":"デザイン24｜全24種類の一覧","design":24}],N=items.length,track=document.querySelector('.track'),viewport=document.querySelector('.viewport'),pause=document.querySelector('#pause');
+track.innerHTML=Array.from({length:N*3},(_,i)=>'<figure class="slide"><img src="'+items[i%N].src+'" alt="'+items[i%N].alt+'"></figure>').join('');
+let position=N,timer,paused=matchMedia('(prefers-reduced-motion:reduce)').matches,busy=false,startX,startY;
+function paint(animate=true){track.style.transition=animate?'':'none';const w=(viewport.clientWidth-24)/3;track.style.transform='translateX('+((viewport.clientWidth-w)/2-position*(w+12))+'px)';document.querySelector('#label').textContent='デザイン'+items[position%N].design+'（'+(position%N+1)+' / '+N+'）';document.querySelectorAll('.slide').forEach((s,n)=>s.setAttribute('aria-hidden',Math.abs(n-position)<=1?'false':'true'))}
+function schedule(){clearInterval(timer);if(!paused&&!document.hidden)timer=setInterval(()=>move(1),7000);pause.textContent=paused?'再生':'一時停止'}
+function move(step){if(busy)return;busy=true;position+=step;paint();setTimeout(()=>{if(position>=N*2)position=N;if(position<N)position=N*2-1;paint(false);busy=false},1450)}
+document.querySelector('#next').onclick=()=>{move(1);schedule()};document.querySelector('#prev').onclick=()=>{move(-1);schedule()};pause.onclick=()=>{paused=!paused;schedule()};document.addEventListener('visibilitychange',schedule);
+viewport.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY});viewport.addEventListener('pointerup',e=>{if(startX!==undefined&&Math.abs(e.clientX-startX)>40&&Math.abs(e.clientX-startX)>Math.abs(e.clientY-startY)){move(e.clientX<startX?1:-1);schedule()}startX=undefined});viewport.addEventListener('pointercancel',()=>startX=undefined);new ResizeObserver(()=>paint(false)).observe(viewport);paint(false);schedule();
+</script>
+<style>
+.slide img{cursor:zoom-in}.slide img:focus-visible{outline:3px solid #805b18;outline-offset:-4px}
+.zoom-dialog{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:12px;border:0;background:#17130ff5;color:#fff;overflow:hidden}
+.zoom-dialog::backdrop{background:#17130ff5}.zoom-inner{height:100%;display:flex;flex-direction:column;align-items:center;gap:8px}.zoom-image{min-height:0;flex:1;width:100%;object-fit:contain}.zoom-bar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;flex-shrink:0}.zoom-bar button,.zoom-close{background:#fffaf1;color:#493c2a;min-width:44px;min-height:44px}.zoom-close{align-self:flex-end;font-size:24px}.zoom-bar a{color:#fff}.zoom-count{min-width:6em;text-align:center}
+</style>
+<dialog class="zoom-dialog" aria-label="画像の拡大表示"><div class="zoom-inner"><button class="zoom-close" aria-label="拡大表示を閉じる">×</button><img class="zoom-image" alt=""><div class="zoom-bar"><button class="zoom-prev" aria-label="前の拡大画像">‹</button><span class="zoom-count" aria-live="polite"></span><button class="zoom-next" aria-label="次の拡大画像">›</button><a class="zoom-newtab" target="_blank" rel="noopener">別タブで大きく表示</a></div></div></dialog>
+<script>
+(()=>{
+const pictures=[...document.querySelectorAll('.slide img')],unique=[...new Map(pictures.map(img=>[img.src,{src:img.src,alt:img.alt}])).values()];
+const dialog=document.querySelector('.zoom-dialog'),big=dialog.querySelector('.zoom-image'),count=dialog.querySelector('.zoom-count'),external=dialog.querySelector('.zoom-newtab');
+let current=0,previousPaused=true,openerElement=null,newTabOpen=false,downX=0,downY=0;
+const requested=new URLSearchParams(location.search).get('image'),viewer=requested!==null;
+function url(i){const u=new URL(location.href);u.searchParams.set('image',i);return u.href}
+function show(i){current=(i+unique.length)%unique.length;big.src=unique[current].src;big.alt=unique[current].alt;count.textContent=(current+1)+' / '+unique.length;external.href=url(current)}
+function open(i,element){previousPaused=paused;paused=true;schedule();openerElement=element;
+if(window.self!==window.top&&!viewer){const w=window.open(url(i),'_blank');if(w){newTabOpen=true;return}}
+show(i);if(!dialog.open)dialog.showModal();dialog.querySelector('.zoom-close').focus()}
+function close(){if(viewer){window.close();if(!window.closed){location.href=location.href.split('?')[0]}return}dialog.close()}
+dialog.addEventListener('close',()=>{paused=previousPaused;schedule();if(openerElement)openerElement.focus()});
+dialog.querySelector('.zoom-close').onclick=close;dialog.querySelector('.zoom-prev').onclick=()=>show(current-1);dialog.querySelector('.zoom-next').onclick=()=>show(current+1);
+dialog.addEventListener('click',e=>{if(e.target===dialog||e.target===dialog.querySelector('.zoom-inner'))close()});
+dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(current-1)}if(e.key==='ArrowRight'){e.preventDefault();show(current+1)}});
+pictures.forEach(img=>{img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label',img.alt+'を拡大');img.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY});img.addEventListener('click',e=>{if(e.detail!==0&&(Math.abs(e.clientX-downX)>20||Math.abs(e.clientY-downY)>20))return;open(unique.findIndex(x=>x.src===img.src),img)});img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(unique.findIndex(x=>x.src===img.src),img)}})});
+window.addEventListener('focus',()=>{if(newTabOpen&&!dialog.open&&!viewer){newTabOpen=false;paused=previousPaused;schedule()}});
+if(viewer){paused=true;schedule();show(Number(requested)||0);dialog.showModal();external.hidden=true}
+})();
+</script>
+</html>
